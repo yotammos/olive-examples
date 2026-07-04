@@ -48,7 +48,10 @@ and a `description` per entry.
 
 `generate_blurb.py` and `catalog_search.py` block until a result comes back —
 fine for one-off, interactive use. `batch_summarize.py` submits all of its
-jobs before waiting on any of them, so five submissions run concurrently on
-the network instead of one after another; the script prints total wall-clock
-time so you can see that for yourself. That's the pattern to reach for
-whenever you have a batch of independent work rather than a single call.
+jobs before waiting on any of them, so every submission is queued on the
+network up front instead of one after another; the script prints total
+wall-clock time so you can see how much that overlapped on the day you ran
+it. How much overlap you actually get depends on live device availability —
+that's the pattern to reach for whenever you have a batch of independent
+work rather than a single call, regardless of how much the network happens
+to parallelize it in the moment.

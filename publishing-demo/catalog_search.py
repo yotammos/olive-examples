@@ -27,6 +27,9 @@ from catalog import CATALOG
 
 DEFAULT_QUERY = "a baking cookbook that uses seasonal, local ingredients"
 TOP_N = 3
+# Pinned rather than left on the SDK default — noticeably better at matching
+# genre/theme on short catalog descriptions like these.
+EMBEDDING_MODEL = "baai/bge-small-en-v1.5"
 
 
 def cosine_similarity(a: list[float], b: list[float]) -> float:
@@ -54,8 +57,8 @@ def main() -> int:
               file=sys.stderr)
 
         descriptions = [book["description"] for book in CATALOG]
-        catalog_vectors = client.embeddings(descriptions)
-        [query_vector] = client.embeddings([query])
+        catalog_vectors = client.embeddings(descriptions, model=EMBEDDING_MODEL)
+        [query_vector] = client.embeddings([query], model=EMBEDDING_MODEL)
 
         scored = [
             (cosine_similarity(query_vector, vec), book)

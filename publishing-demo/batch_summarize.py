@@ -5,8 +5,10 @@ Editorial workflow: five unsolicited submissions came in overnight and an
 editor wants a one-line pursue/pass verdict on each before their first
 meeting. `submit_job()` returns a `Job` handle immediately without waiting,
 so every submission is queued on the network before the first one even
-finishes — the run below is close to the time of your *slowest* single job,
-not the sum of all five.
+finishes. How much that overlaps in practice depends on live device
+availability — with enough idle capacity this approaches the time of your
+slowest single job; with less, jobs still queue safely, just closer to
+one after another.
 
     export OLIVE_API_KEY="olv_your_key_here"
     pip install -r requirements.txt
